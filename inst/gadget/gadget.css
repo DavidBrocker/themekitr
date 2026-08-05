@@ -1,0 +1,101 @@
+/* Quick Theme addin styling.
+   RStudio owns the outer dialog window (title bar, close button); everything
+   inside the frame -- the gadget's own title band, buttons, and inputs -- is
+   plain HTML/CSS this file controls. */
+
+:root {
+  --qt-bg: #16101a;
+  --qt-surface: #241a2b;
+  --qt-ink: #ece4e8;
+  --qt-ink-muted: rgba(236, 228, 232, 0.65);
+  --qt-border: rgba(236, 228, 232, 0.14);
+  --qt-plum: #c17a9c;
+  --qt-sage: #8aa06e;
+}
+
+body, .gadget-container {
+  background-color: var(--qt-bg);
+  color: var(--qt-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.gadget-title {
+  background-color: var(--qt-surface);
+  border-bottom: 1px solid var(--qt-border);
+  padding: 10px 15px;
+}
+.gadget-title h1 {
+  color: var(--qt-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gadget-title .btn {
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  box-shadow: none;
+}
+.gadget-title #done {
+  background-color: var(--qt-plum);
+  color: var(--qt-bg);
+}
+.gadget-title #done:hover { background-color: var(--qt-sage); }
+.gadget-title #cancel {
+  background-color: transparent;
+  color: var(--qt-ink-muted);
+  border: 1px solid var(--qt-border);
+}
+.gadget-title #cancel:hover { color: var(--qt-ink); border-color: var(--qt-ink-muted); }
+
+.gadget-content, .gadget-scroll { background-color: var(--qt-bg); }
+
+.control-label {
+  color: var(--qt-ink-muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Plain text inputs (theme name) get the full dark treatment. Colour
+   inputs deliberately do NOT get a forced background-color here -- the
+   colourpicker widget sets that inline, live, as its own color swatch
+   (the input's fill *is* the preview), so overriding it with !important
+   would blank out the one piece of feedback these fields exist to show. */
+.form-control:not(.shiny-colour-input) {
+  background-color: var(--qt-surface) !important;
+  color: var(--qt-ink) !important;
+  border: 1px solid var(--qt-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.form-control:not(.shiny-colour-input):focus {
+  border-color: var(--qt-plum) !important;
+  box-shadow: 0 0 0 3px rgba(193, 122, 156, 0.25) !important;
+}
+
+.shiny-colour-input {
+  border: 1px solid var(--qt-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+.shiny-colour-input:focus {
+  border-color: var(--qt-plum) !important;
+  box-shadow: 0 0 0 3px rgba(193, 122, 156, 0.25) !important;
+}
+
+.colourpicker-panel {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.checkbox label { color: var(--qt-ink); }
+input[type="checkbox"] { accent-color: var(--qt-plum); }
+
+.help-block, .shiny-input-container .help-block {
+  color: var(--qt-ink-muted);
+  font-size: 12px;
+}

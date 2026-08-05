@@ -1,0 +1,23 @@
+/* rs-theme-name: Tiny */
+/* rs-theme-is-dark: TRUE */
+
+.ace_editor, .rstudio-themes-flat.ace_editor_theme {
+  background-color: #111111;
+  color: #eeeeee;
+}
+
+.ace_cursor {
+  color: #abc;
+}
+
+.ace_marker-layer .ace_selection {
+  background: rgba(10, 20, 30, 0.25);
+}
+
+.ace_marker-layer .ace_step {
+  background: rgb(40, 50, 60);
+}
+
+.xtermColor0 {
+  color: #2e3436 !important;
+}

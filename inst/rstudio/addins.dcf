@@ -1,0 +1,4 @@
+Name: Quick Theme
+Description: Generate and apply an RStudio editor theme from a few colors
+Binding: quick_theme_addin
+Interactive: true
