@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="462" viewBox="0 0 400 462" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="hexClip">
+      <polygon points="200,8 385,116 385,346 200,454 15,346 15,116" />
+    </clipPath>
+  </defs>
+
+  <!-- outer hex: bg -->
+  <polygon points="200,8 385,116 385,346 200,454 15,346 15,116"
+           fill="#16101a" stroke="#c17a9c" stroke-width="10" />
+
+  <g clip-path="url(#hexClip)">
+    <!-- fanned swatch deck: fg, accent, accent2, muted, error -->
+    <g transform="translate(200,231)">
+      <g transform="rotate(-32)">
+        <rect x="-38" y="-140" width="76" height="200" rx="20" fill="#ece4e8" />
+      </g>
+      <g transform="rotate(-16)">
+        <rect x="-38" y="-140" width="76" height="200" rx="20" fill="#c17a9c" />
+      </g>
+      <g transform="rotate(0)">
+        <rect x="-38" y="-140" width="76" height="200" rx="20" fill="#8aa06e" />
+      </g>
+      <g transform="rotate(16)">
+        <rect x="-38" y="-140" width="76" height="200" rx="20" fill="#9d91a8" />
+      </g>
+      <g transform="rotate(32)">
+        <rect x="-38" y="-140" width="76" height="200" rx="20" fill="#e0605a" />
+      </g>
+    </g>
+  </g>
+
+  <!-- hex outline on top, redrawn so the swatch fan is clipped cleanly to the shape -->
+  <polygon points="200,8 385,116 385,346 200,454 15,346 15,116"
+           fill="none" stroke="#16101a" stroke-width="34" />
+  <polygon points="200,8 385,116 385,346 200,454 15,346 15,116"
+           fill="none" stroke="#c17a9c" stroke-width="10" />
+</svg>

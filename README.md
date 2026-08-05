@@ -1,4 +1,4 @@
-# themekitr
+# themekitr <a href="https://davidbrocker.github.io/themekitr/"><img src="man/figures/logo.png" align="right" height="139" alt="themekitr website" /></a>
 
 Generate a full RStudio editor theme from a handful of colors, and apply it instantly.
 
@@ -12,6 +12,8 @@ quick_theme(
 ```
 
 That's it — `accent2`, `muted`, and `error` are derived automatically if you don't supply them. Or run the **Quick Theme** addin (Addins menu) for a small color-picker form instead of calling the function directly.
+
+Curious exactly what each color controls, and what's derived vs. fixed? See `vignette("theme-anatomy")` ([or the rendered version](https://davidbrocker.github.io/themekitr/articles/theme-anatomy.html)).
 
 ## Why this exists
 

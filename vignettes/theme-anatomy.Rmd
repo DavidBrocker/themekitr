@@ -1,0 +1,177 @@
+---
+title: "Anatomy of a Generated Theme"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Anatomy of a Generated Theme}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+`quick_theme()` and `generate_theme()` take six colors. The `.rstheme` file they produce has ~574 selectors. This page shows exactly which few things you're actually setting, and what happens to everything else.
+
+```{css, echo = FALSE}
+.anatomy-editor {
+  background: #16101a;
+  color: #ece4e8;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+.anatomy-editor .tok {
+  border-radius: 4px;
+  padding: 1px 3px;
+  position: relative;
+}
+.anatomy-editor .tok .badge {
+  position: absolute;
+  top: -9px;
+  left: -6px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #0d0810;
+  border: 1px solid rgba(236, 228, 232, 0.4);
+  color: #ece4e8;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
+}
+.anatomy-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 20px 0 32px;
+}
+.anatomy-card {
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.anatomy-card .role-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.anatomy-card .swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex: none;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+.anatomy-card .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #16101a;
+  color: #ece4e8;
+  font-size: 9px;
+  font-weight: 700;
+  flex: none;
+}
+.anatomy-card code { font-size: 12px; }
+.anatomy-card p { margin: 4px 0 0; font-size: 13px; }
+```
+
+## The six colors, in context
+
+<div class="anatomy-editor">
+<span class="tok" style="color:#bc9458;"><span class="badge">1</span># derive the rest automatically</span>
+quick_<span class="tok" style="color:#cc7833;"><span class="badge">2</span>function</span>(
+  bg     = <span class="tok" style="background:#5a647e33; box-shadow: 0 0 0 1px #5a647e;"><span class="badge">3</span>"#16101a"</span>,
+  fg     = "#ece4e8",
+  accent = "#c17a9c"
+)
+<span class="tok" style="background:#ff0000; color:#ffffff;"><span class="badge">4</span>naem</span> &lt;- "typo, flagged red"
+</div>
+
+Two roles don't show up as a single highlighted token above, because they *are* the rest of the snippet: `bg` is the whole panel behind everything, and `fg` is the plain text color you're reading right now (the `quick_`, `(`, `=`, `,`, `)` characters, and `"#ece4e8"`).
+
+<div class="anatomy-legend">
+
+<div class="anatomy-card">
+<div class="role-head"><span class="swatch" style="background:#16101a;border:1px solid #776a82;"></span>bg</div>
+<code>generate_theme(bg = ...)</code>
+<p>The editor canvas itself (<code>.ace_editor</code> background-color). Everything else's "darkness" is measured relative to this.</p>
+</div>
+
+<div class="anatomy-card">
+<div class="role-head"><span class="swatch" style="background:#ece4e8;"></span>fg</div>
+<code>generate_theme(fg = ...)</code>
+<p>Default text color (<code>.ace_editor</code> color) -- variable names, punctuation, most of what's on screen.</p>
+</div>
+
+<div class="anatomy-card">
+<div class="role-head"><span class="num">1</span><span class="swatch" style="background:#bc9458;"></span>muted</div>
+<code>generate_theme(muted = ...)</code>
+<p>Comment text color (<code>.ace_comment</code>). Also the closest anchor for the gutter's line-number text.</p>
+</div>
+
+<div class="anatomy-card">
+<div class="role-head"><span class="num">2</span><span class="swatch" style="background:#cc7833;"></span>accent</div>
+<code>generate_theme(accent = ...)</code>
+<p>Keywords (<code>.ace_keyword</code>): <code>function</code>, <code>if</code>, <code>for</code>, <code>return</code>, and friends.</p>
+</div>
+
+<div class="anatomy-card">
+<div class="role-head"><span class="num">3</span><span class="swatch" style="background:#5a647e;"></span>accent2</div>
+<code>generate_theme(accent2 = ...)</code>
+<p>Mainly your <strong>text selection</strong> highlight, not a syntax token color -- worth knowing so you don't expect it to tint a category of code text the way <code>accent</code> does.</p>
+</div>
+
+<div class="anatomy-card">
+<div class="role-head"><span class="num">4</span><span class="swatch" style="background:#ff0000;"></span>error</div>
+<code>generate_theme(error = ...)</code>
+<p>Invalid/malformed syntax highlighting (<code>.ace_invalid</code>) -- the red flag RStudio shows on broken code. You'll rarely see this in normal use.</p>
+</div>
+
+</div>
+
+## What's editable vs. what's hard-set
+
+Only those six parameters are yours to set directly. Everything else in the ~574-selector file falls into one of two buckets:
+
+### Derived (the other ~48 editor selectors)
+
+Things like the gutter background, active-line highlight, fold widgets, bracket-match borders, and the print margin aren't independently settable -- they're **positioned automatically**. For each one, `themekitr` looks at where that selector's color sat *relative to its nearest role anchor* in the bundled base theme, and reproduces that same relative position against *your* colors: an HCL (hue/chroma/lightness) distance calculation, done once per selector, in the internal `derive_color()` function.
+
+This is why supplying just `bg`/`fg`/`accent` still produces a fully coherent theme -- the ~48 "everything else" selectors and even the optional `accent2`/`muted`/`error` roles (when you don't set them) all derive from whichever anchors you *did* provide.
+
+### Passed through unchanged (terminal colors)
+
+The 256-color terminal palette (`.xtermColor0` through `.xtermColor255`, plus their background variants -- 512 selectors, the bulk of the file) is copied byte-for-byte from the base theme, regardless of what you pass to `generate_theme()`. Recoloring a legible 256-color terminal palette from six inputs is its own hard problem, and not what this version does.
+
+### Fixed (the base theme itself)
+
+`base_theme` currently only accepts `"idle_fingers"` -- one of RStudio's own built-in editor themes, bundled with the package. It's the template every derivation is measured against. A `base_theme` argument already exists in the function signature for when more bases are added, but only one ships today.
+
+## Try it
+
+```{r, eval = FALSE}
+# Only the three required colors -- accent2/muted/error all get derived
+path <- generate_theme(name = "demo", bg = "#16101a", fg = "#ece4e8", accent = "#c17a9c")
+
+# Open it and search for .ace_gutter or .xtermColor0 to see the difference
+# between "derived" and "passed through" for yourself
+file.edit(path)
+```

@@ -1,7 +1,10 @@
 Package: themekitr
 Title: Generate and Apply RStudio Editor Themes from a Few Colors
 Version: 0.1.0
-Authors@R: person("Dave", "Brocker", email = "davidabrocker@gmail.com", role = c("aut", "cre"))
+Authors@R: c(
+    person("Dave", "Brocker", email = "davidabrocker@gmail.com", role = c("aut", "cre")),
+    person("Claude", role = "ctb", comment = "Anthropic's Claude Sonnet 5; implementation, testing, and documentation assistance")
+    )
 Description: Generates a full RStudio editor (.rstheme) theme from a small
     set of role colors (background, foreground, accent, ...) by deriving
     the remaining syntax-highlighting selectors from a bundled base theme
@@ -20,9 +23,14 @@ Suggests:
     shiny,
     miniUI,
     colourpicker,
+    knitr,
+    rmarkdown,
     testthat (>= 3.0.0),
     withr
 Config/testthat/edition: 3
 Depends: 
     R (>= 3.5)
 Config/roxygen2/version: 8.0.0
+URL: https://github.com/DavidBrocker/themekitr, https://davidbrocker.github.io/themekitr/
+BugReports: https://github.com/DavidBrocker/themekitr/issues
+VignetteBuilder: knitr
