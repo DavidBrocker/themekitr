@@ -4,3 +4,5 @@
 ^\.github$
 ^logo$
 ^dev$
+^themekitr\.Rproj$
+^\.Rproj\.user$

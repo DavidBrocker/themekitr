@@ -3,5 +3,8 @@
 export(generate_theme)
 export(quick_theme)
 export(quick_theme_addin)
-importFrom(colorspace,hex)
-importFrom(colorspace,hex2RGB)
+export(random_theme)
+importFrom(colorspace,
+  hex,
+  hex2RGB
+)
