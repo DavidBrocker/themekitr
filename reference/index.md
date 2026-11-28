@@ -9,3 +9,5 @@
 - [`quick_theme_addin()`](https://davidbrocker.github.io/themekitr/reference/quick_theme_addin.md)
   : RStudio addin: generate and apply a theme from a small color picker
   form
+- [`random_theme()`](https://davidbrocker.github.io/themekitr/reference/random_theme.md)
+  : Generate a reproducible random theme from a two-word name
