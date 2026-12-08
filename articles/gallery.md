@@ -44,13 +44,13 @@ Need a light theme exactly as v1 made it? Pass `version = "v1"`.
 
 | name            | mode  | bg       | fg       | accent   | accent2  | muted    | error    |
 |:----------------|:------|:---------|:---------|:---------|:---------|:---------|:---------|
-| russet-drake    | dark  | \#002820 | \#E4F3EF | \#00B1C0 | \#1BA969 | \#698F87 | \#CA7F5C |
-| velvet-moth     | dark  | \#251D2E | \#F0EDF5 | \#F487E7 | \#91A5D7 | \#8D8794 | \#DF7A64 |
-| cobalt-heron    | dark  | \#002C33 | \#E0ECEE | \#DE70B9 | \#9B9F33 | \#607F85 | \#DF8268 |
-| ember-fern      | dark  | \#361624 | \#ECE4E6 | \#91B740 | \#25B0D9 | \#97878D | \#D58770 |
-| lichened-crag   | dark  | \#2D232E | \#EFE8F0 | \#CDA31A | \#00A699 | \#88748B | \#C86C57 |
-| gloaming-raven  | dark  | \#361F2B | \#F8ECF1 | \#89A122 | \#009DBB | \#967F89 | \#C98160 |
-| sodium-moraine  | dark  | \#2D1F07 | \#E6DFD8 | \#4AA7D9 | \#2EA6B2 | \#877A6B | \#C36E2D |
-| twilit-foxglove | dark  | \#192317 | \#E0E6DF | \#CD75D7 | \#AF9DF6 | \#748571 | \#CD8962 |
-| quiet-tide      | light | \#EFF4ED | \#2A3128 | \#893795 | \#574E8D | \#596656 | \#994200 |
-| opal-kestrel    | light | \#EEF8FF | \#1C2F38 | \#445FA8 | \#007077 | \#4F6572 | \#923F00 |
+| russet-drake    | dark  | \#002820 | \#e4f3ef | \#00b1c0 | \#1ba969 | \#698f87 | \#ca7f5c |
+| velvet-moth     | dark  | \#251d2e | \#f0edf5 | \#f487e7 | \#91a5d7 | \#8d8794 | \#df7a64 |
+| cobalt-heron    | dark  | \#002c33 | \#e0ecee | \#de70b9 | \#9b9f33 | \#607f85 | \#df8268 |
+| ember-fern      | dark  | \#361624 | \#ece4e6 | \#91b740 | \#25b0d9 | \#97878d | \#d58770 |
+| lichened-crag   | dark  | \#2d232e | \#efe8f0 | \#cda31a | \#00a699 | \#88748b | \#c86c57 |
+| gloaming-raven  | dark  | \#361f2b | \#f8ecf1 | \#89a122 | \#009dbb | \#967f89 | \#c98160 |
+| sodium-moraine  | dark  | \#2d1f07 | \#e6dfd8 | \#4aa7d9 | \#2ea6b2 | \#877a6b | \#c36e2d |
+| twilit-foxglove | dark  | \#192317 | \#e0e6df | \#cd75d7 | \#af9df6 | \#748571 | \#cd8962 |
+| quiet-tide      | light | \#eff4ed | \#2a3128 | \#893795 | \#574e8d | \#596656 | \#994200 |
+| opal-kestrel    | light | \#eef8ff | \#1c2f38 | \#445fa8 | \#007077 | \#4f6572 | \#923f00 |
