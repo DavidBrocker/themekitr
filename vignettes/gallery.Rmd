@@ -14,6 +14,7 @@ knitr::opts_chunk$set(
   echo = FALSE,
   message = FALSE,
   dev = "png",
+  dev.args = list(bg = "transparent"),
   dpi = 110
 )
 library(themekitr)
@@ -32,10 +33,24 @@ palette_for <- function(name, dark = TRUE, version = "v2") {
   res$colors
 }
 
+# A filled rectangle with rounded corners. `r` is the corner radius in
+# inches, converted to user units per axis so corners stay circular.
+rounded_rect <- function(x0, y0, x1, y1, r = 0.12, col = NA) {
+  pin <- par("pin"); usr <- par("usr")
+  rx <- r * (usr[2] - usr[1]) / pin[1]
+  ry <- r * (usr[4] - usr[3]) / pin[2]
+  t <- seq(0, pi / 2, length.out = 12)
+  xs <- c(x1 - rx + rx * cos(t), x0 + rx - rx * sin(t),
+          x0 + rx - rx * cos(t), x1 - rx + rx * sin(t))
+  ys <- c(y1 - ry + ry * sin(t), y1 - ry + ry * cos(t),
+          y0 + ry - ry * sin(t), y0 + ry - ry * cos(t))
+  polygon(xs, ys, col = col, border = NA)
+}
+
 draw_panel <- function(colors, label) {
   plot.new()
   plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
-  rect(0, 0, 1, 1, col = colors[["bg"]], border = NA)
+  rounded_rect(0, 0, 1, 1, col = colors[["bg"]])
   code <- list(
     list(c("# how many of each species?", "muted")),
     list(c("penguins", "fg"), c(" |>", "accent")),
@@ -116,5 +131,29 @@ tab <- do.call(rbind, Map(function(n, d) {
              t(palette_for(n, dark = d)), check.names = FALSE)
 }, all_names, dark_flag))
 rownames(tab) <- NULL
-knitr::kable(tab)
+
+# Each hex code sits in a pill filled with its own color. The text inside is
+# black or white, whichever contrasts more with the fill.
+luminance <- function(hex) {
+  ch <- grDevices::col2rgb(hex)[, 1] / 255
+  ch <- ifelse(ch <= 0.04045, ch / 12.92, ((ch + 0.055) / 1.055)^2.4)
+  sum(c(0.2126, 0.7152, 0.0722) * ch)
+}
+pill <- function(hex) {
+  ink <- if ((luminance(hex) + 0.05) / 0.05 >= 1.05 / (luminance(hex) + 0.05)) {
+    "#000000"
+  } else {
+    "#ffffff"
+  }
+  sprintf(paste0(
+    '<span style="display:inline-block; padding:0.15em 0.75em; ',
+    'border-radius:999px; background:%s; color:%s; ',
+    'border:1px solid rgba(127,127,127,0.35); ',
+    'font-family:SFMono-Regular, Menlo, Consolas, monospace; ',
+    'font-size:0.85em; white-space:nowrap;">%s</span>'
+  ), hex, ink, tolower(hex))
+}
+role_cols <- c("bg", "fg", "accent", "accent2", "muted", "error")
+tab[role_cols] <- lapply(tab[role_cols], function(col) vapply(col, pill, character(1)))
+knitr::kable(tab, format = "html", escape = FALSE)
 ```
