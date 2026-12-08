@@ -9,7 +9,8 @@ random_theme(
   dark = TRUE,
   apply = FALSE,
   path = NULL,
-  base_theme = "idle_fingers"
+  base_theme = "idle_fingers",
+  version = c("v2", "v1")
 )
 }
 \arguments{
@@ -28,6 +29,9 @@ re-rolling the same name overwrites cleanly). Default \code{FALSE} writes the
 uses the package's user data dir.}
 
 \item{base_theme}{Base theme to derive from, passed to \code{\link[=generate_theme]{generate_theme()}}.}
+
+\item{version}{Generator version, \code{"v2"} (default) or \code{"v1"}. See the
+"Generator versions" section.}
 }
 \value{
 Invisibly, a list with the resolved \code{name}, integer \code{seed}, generator
@@ -43,13 +47,33 @@ Called with no name, it coins a fresh adjective-noun name each time. With
 }
 \details{
 Colours are sampled in HCL space with fixed luminance lanes (background dark,
-foreground light, accents mid + saturated), so every theme clears WCAG AA
-contrast by construction rather than by luck.
+foreground light, accents mid + saturated), so foreground and accent text
+clear WCAG AA contrast (4.5:1) against the background by construction rather
+than by luck, give or take the odd edge case. Comments (\code{muted}) sit
+deliberately lower, at roughly 3-6:1.
 }
+\section{Generator versions}{
+
+A name only maps to the same colours within one generator version, so the
+version is printed with every theme and returned in the result.
+\itemize{
+\item \code{"v2"} (default) keeps every dark theme identical to \code{"v1"}, so a dark
+name like \code{"russet-drake"} looks the same as before. Light themes use
+darker accent, comment and error lanes so they meet the same contrast bar
+as dark themes.
+\item \code{"v1"} is the original generator. Use it to rebuild a light theme exactly
+as \code{"v1"} made it.
+}
+
+The word banks used to coin names can grow freely: a named theme's colours
+depend only on its name, never on the word lists.
+}
+
 \examples{
 \dontrun{
 random_theme()                        # coins e.g. "cobalt-heron"
 random_theme("velvet-moth")           # always the same theme, anywhere
 random_theme("russet-drake", apply = TRUE)  # generate, install, switch to it
+random_theme("quiet-tide", dark = FALSE, version = "v1")  # old light lanes
 }
 }

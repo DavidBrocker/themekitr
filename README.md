@@ -15,6 +15,18 @@ That's it — `accent2`, `muted`, and `error` are derived automatically if you d
 
 Curious exactly what each color controls, and what's derived vs. fixed? See `vignette("theme-anatomy")` ([or the rendered version](https://davidbrocker.github.io/themekitr/articles/theme-anatomy.html)).
 
+## Random themes
+
+Don't have colors in mind? Give `random_theme()` any two-word name and it grows a whole palette from it. The name is the seed, so the same name builds the same theme on any machine.
+
+```r
+random_theme()                              # coins a name, e.g. "lichened-crag"
+random_theme("russet-drake", apply = TRUE)  # build, install and switch to it
+random_theme("quiet-tide", dark = FALSE)    # light version
+```
+
+Browse a few in the [theme gallery](https://davidbrocker.github.io/themekitr/articles/gallery.html).
+
 ## Why this exists
 
 RStudio editor themes (`.rstheme` files) are ~700-line stylesheets with dozens of syntax-highlighting selectors. Changing your theme "properly" means hand-editing all of them. `themekitr` instead takes ~6 role colors and derives the rest from a bundled base theme ("Idle Fingers," one of RStudio's own built-in editor themes) by repositioning every other selector's color the same relative distance from its nearest role anchor as it sat in the original -- so the output stays internally consistent without you having to specify 50+ colors by hand.

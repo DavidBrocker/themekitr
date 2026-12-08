@@ -1,0 +1,120 @@
+---
+title: "Theme Gallery"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Theme Gallery}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  echo = FALSE,
+  message = FALSE,
+  dev = "png",
+  dpi = 110
+)
+library(themekitr)
+```
+
+`random_theme()` grows a whole palette from a two-word name, so a name is all you need to share a theme. Call it with no name and it coins one for you from 64 adjectives and 64 nouns, which gives 4,096 names to shuffle through.
+
+Each panel below is a quick preview built from the six role colors a name produces: background, foreground, two accents, the muted comment color and the error color. The real `.rstheme` derives every other selector from these six, so the full theme in RStudio will have more going on than a preview can show.
+
+```{r helpers}
+palette_for <- function(name, dark = TRUE, version = "v2") {
+  res <- suppressMessages(random_theme(
+    name, dark = dark, version = version,
+    path = tempfile(fileext = ".rstheme")
+  ))
+  res$colors
+}
+
+draw_panel <- function(colors, label) {
+  plot.new()
+  plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
+  rect(0, 0, 1, 1, col = colors[["bg"]], border = NA)
+  code <- list(
+    list(c("# how many of each species?", "muted")),
+    list(c("penguins", "fg"), c(" |>", "accent")),
+    list(c("  ", "fg"), c("filter", "accent2"), c("(!", "fg"), c("is.na", "accent2"),
+         c("(sex)) ", "fg"), c("|>", "accent")),
+    list(c("  ", "fg"), c("count", "accent2"), c("(species, sort = ", "fg"),
+         c("TRUE", "accent"), c(")", "fg")),
+    list(c("x <- ", "fg"), c(")", "error"), c("  # oops", "muted"))
+  )
+  cex <- 0.78
+  y <- 0.80
+  for (line in code) {
+    x <- 0.05
+    for (tok in line) {
+      text(x, y, tok[1], adj = c(0, 0.5), family = "mono", cex = cex,
+           col = colors[[tok[2]]])
+      x <- x + strwidth(tok[1], family = "mono", cex = cex)
+    }
+    y <- y - 0.14
+  }
+  text(0.95, 0.08, label, adj = c(1, 0), cex = 0.85, font = 2,
+       col = colors[["muted"]])
+}
+
+gallery <- function(names, dark = TRUE, version = "v2", labels = names) {
+  op <- par(mfrow = c(ceiling(length(names) / 2), 2),
+            mar = c(0.4, 0.4, 0.4, 0.4))
+  on.exit(par(op))
+  for (i in seq_along(names)) {
+    draw_panel(palette_for(names[i], dark, version), labels[i])
+  }
+}
+```
+
+## Dark themes
+
+```{r dark, fig.width = 8, fig.height = 7, fig.alt = "Eight dark editor previews, one per theme name, each showing a short dplyr pipeline in that theme's colors."}
+dark_names <- c("russet-drake", "velvet-moth", "cobalt-heron", "ember-fern",
+                "lichened-crag", "gloaming-raven", "sodium-moraine",
+                "twilit-foxglove")
+gallery(dark_names)
+```
+
+Try any of them with `random_theme("russet-drake", apply = TRUE)`.
+
+## Light themes
+
+```{r light, fig.width = 8, fig.height = 3.6, fig.alt = "Four light editor previews in the same layout as the dark ones."}
+gallery(c("quiet-tide", "opal-kestrel", "salt-heron", "ochre-sedge"), dark = FALSE)
+```
+
+Light themes come from the same names with `dark = FALSE`.
+
+## What changed in v2
+
+Version 2 of the generator leaves every dark theme exactly as v1 made it. Light themes got darker accent, comment and error colors, because in v1 about half of them fell short of the 4.5:1 contrast that text needs to stay easy to read. Here are two names side by side, v1 on the left and v2 on the right.
+
+```{r v1-v2, fig.width = 8, fig.height = 3.6, fig.alt = "Two light themes shown twice each: the v1 version on the left and the darker-accented v2 version on the right."}
+nm <- c("quiet-tide", "quiet-tide", "opal-kestrel", "opal-kestrel")
+op <- par(mfrow = c(2, 2), mar = c(0.4, 0.4, 0.4, 0.4))
+for (i in seq_along(nm)) {
+  v <- if (i %% 2 == 1) "v1" else "v2"
+  draw_panel(palette_for(nm[i], dark = FALSE, version = v),
+             paste0(nm[i], " (", v, ")"))
+}
+par(op)
+```
+
+Need a light theme exactly as v1 made it? Pass `version = "v1"`.
+
+## The colors behind each name
+
+```{r table}
+all_names <- c(dark_names, "quiet-tide", "opal-kestrel")
+dark_flag <- c(rep(TRUE, length(dark_names)), FALSE, FALSE)
+tab <- do.call(rbind, Map(function(n, d) {
+  data.frame(name = n, mode = if (d) "dark" else "light",
+             t(palette_for(n, dark = d)), check.names = FALSE)
+}, all_names, dark_flag))
+rownames(tab) <- NULL
+knitr::kable(tab)
+```
