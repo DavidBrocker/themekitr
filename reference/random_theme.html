@@ -26,8 +26,10 @@ apply = TRUE it also installs and switches to the theme in RStudio."><meta prope
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/theme-anatomy.html">Anatomy of a Generated Theme</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/gallery.html">Theme Gallery</a></li>
+    <li><a class="dropdown-item" href="../articles/theme-anatomy.html">Anatomy of a Generated Theme</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/DavidBrocker/themekitr/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -58,7 +60,8 @@ Called with no name, it coins a fresh adjective-noun name each time. With
 <span>  dark <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  apply <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  path <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  base_theme <span class="op">=</span> <span class="st">"idle_fingers"</span></span>
+<span>  base_theme <span class="op">=</span> <span class="st">"idle_fingers"</span>,</span>
+<span>  version <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"v2"</span>, <span class="st">"v1"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -91,6 +94,11 @@ uses the package's user data dir.</p></dd>
 <dt id="arg-base-theme">base_theme<a class="anchor" aria-label="anchor" href="#arg-base-theme"></a></dt>
 <dd><p>Base theme to derive from, passed to <code><a href="generate_theme.html">generate_theme()</a></code>.</p></dd>
 
+
+<dt id="arg-version">version<a class="anchor" aria-label="anchor" href="#arg-version"></a></dt>
+<dd><p>Generator version, <code>"v2"</code> (default) or <code>"v1"</code>. See the
+"Generator versions" section.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -101,8 +109,24 @@ uses the package's user data dir.</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Colours are sampled in HCL space with fixed luminance lanes (background dark,
-foreground light, accents mid + saturated), so every theme clears WCAG AA
-contrast by construction rather than by luck.</p>
+foreground light, accents mid + saturated), so foreground and accent text
+clear WCAG AA contrast (4.5:1) against the background by construction rather
+than by luck, give or take the odd edge case. Comments (<code>muted</code>) sit
+deliberately lower, at roughly 3-6:1.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="generator-versions">Generator versions<a class="anchor" aria-label="anchor" href="#generator-versions"></a></h2>
+
+
+<p>A name only maps to the same colours within one generator version, so the
+version is printed with every theme and returned in the result.</p><ul><li><p><code>"v2"</code> (default) keeps every dark theme identical to <code>"v1"</code>, so a dark
+name like <code>"russet-drake"</code> looks the same as before. Light themes use
+darker accent, comment and error lanes so they meet the same contrast bar
+as dark themes.</p></li>
+<li><p><code>"v1"</code> is the original generator. Use it to rebuild a light theme exactly
+as <code>"v1"</code> made it.</p></li>
+</ul><p>The word banks used to coin names can grow freely: a named theme's colours
+depend only on its name, never on the word lists.</p>
     </div>
 
     <div class="section level2">
@@ -111,6 +135,7 @@ contrast by construction rather than by luck.</p>
 <span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="op">)</span>                        <span class="co"># coins e.g. "cobalt-heron"</span></span></span>
 <span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="st">"velvet-moth"</span><span class="op">)</span>           <span class="co"># always the same theme, anywhere</span></span></span>
 <span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="st">"russet-drake"</span>, apply <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># generate, install, switch to it</span></span></span>
+<span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="st">"quiet-tide"</span>, dark <span class="op">=</span> <span class="cn">FALSE</span>, version <span class="op">=</span> <span class="st">"v1"</span><span class="op">)</span>  <span class="co"># old light lanes</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

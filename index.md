@@ -23,6 +23,23 @@ See
 ([or the rendered
 version](https://davidbrocker.github.io/themekitr/articles/theme-anatomy.html)).
 
+## Random themes
+
+Don’t have colors in mind? Give
+[`random_theme()`](https://davidbrocker.github.io/themekitr/reference/random_theme.md)
+any two-word name and it grows a whole palette from it. The name is the
+seed, so the same name builds the same theme on any machine.
+
+``` r
+
+random_theme()                              # coins a name, e.g. "lichened-crag"
+random_theme("russet-drake", apply = TRUE)  # build, install and switch to it
+random_theme("quiet-tide", dark = FALSE)    # light version
+```
+
+Browse a few in the [theme
+gallery](https://davidbrocker.github.io/themekitr/articles/gallery.html).
+
 ## Why this exists
 
 RStudio editor themes (`.rstheme` files) are ~700-line stylesheets with
