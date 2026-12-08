@@ -116,5 +116,29 @@ tab <- do.call(rbind, Map(function(n, d) {
              t(palette_for(n, dark = d)), check.names = FALSE)
 }, all_names, dark_flag))
 rownames(tab) <- NULL
-knitr::kable(tab)
+
+# Each hex code sits in a pill filled with its own color. The text inside is
+# black or white, whichever contrasts more with the fill.
+luminance <- function(hex) {
+  ch <- grDevices::col2rgb(hex)[, 1] / 255
+  ch <- ifelse(ch <= 0.04045, ch / 12.92, ((ch + 0.055) / 1.055)^2.4)
+  sum(c(0.2126, 0.7152, 0.0722) * ch)
+}
+pill <- function(hex) {
+  ink <- if ((luminance(hex) + 0.05) / 0.05 >= 1.05 / (luminance(hex) + 0.05)) {
+    "#000000"
+  } else {
+    "#ffffff"
+  }
+  sprintf(paste0(
+    '<span style="display:inline-block; padding:0.15em 0.75em; ',
+    'border-radius:999px; background:%s; color:%s; ',
+    'border:1px solid rgba(127,127,127,0.35); ',
+    'font-family:SFMono-Regular, Menlo, Consolas, monospace; ',
+    'font-size:0.85em; white-space:nowrap;">%s</span>'
+  ), hex, ink, tolower(hex))
+}
+role_cols <- c("bg", "fg", "accent", "accent2", "muted", "error")
+tab[role_cols] <- lapply(tab[role_cols], function(col) vapply(col, pill, character(1)))
+knitr::kable(tab, format = "html", escape = FALSE)
 ```
