@@ -1,5 +1,10 @@
 # themekitr (development version)
 
+* New `theme_rand()`: a seeded ggplot2 theme, the sibling of `random_theme()`.
+  The same name gives the same palette in the editor and in plots, and the
+  `dark` and `version` arguments work the same way. `title_accent = FALSE`
+  quiets the title and facet labels. On ggplot2 >= 4.0 the default geom colors
+  follow the palette. ggplot2 is a suggested package.
 * `random_theme()` gains a `version` argument. The new default, `"v2"`, keeps
   every dark theme identical to v1 (so names like `"russet-drake"` look the
   same) and darkens the accent, comment and error colors of light themes so
