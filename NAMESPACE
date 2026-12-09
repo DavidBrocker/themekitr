@@ -4,6 +4,7 @@ export(generate_theme)
 export(quick_theme)
 export(quick_theme_addin)
 export(random_theme)
+export(theme_rand)
 importFrom(colorspace,
   hex,
   hex2RGB

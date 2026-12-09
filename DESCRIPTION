@@ -20,6 +20,7 @@ Imports:
     rlang,
     rstudioapi
 Suggests:
+    ggplot2,
     shiny,
     miniUI,
     colourpicker,
