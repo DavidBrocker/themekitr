@@ -58,3 +58,7 @@ ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
 random_theme("velvet-moth")
 }
 }
+\seealso{
+\code{\link[=scale_fill_rand]{scale_fill_rand()}} and \code{\link[=scale_colour_rand]{scale_colour_rand()}} for matching data
+colours.
+}

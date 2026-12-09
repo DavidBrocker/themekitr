@@ -5,6 +5,11 @@
   `dark` and `version` arguments work the same way. `title_accent = FALSE`
   quiets the title and facet labels. On ggplot2 >= 4.0 the default geom colors
   follow the palette. ggplot2 is a suggested package.
+* New `scale_fill_rand()`, `scale_colour_rand()` (and `scale_color_rand()`):
+  discrete scales that color the data from the same name-seeded palette as
+  `theme_rand()`. The first two colors are the palette's accents, and further
+  categories are added without changing earlier ones. With no `name`, they
+  follow the most recent `theme_rand()`.
 * `random_theme()` gains a `version` argument. The new default, `"v2"`, keeps
   every dark theme identical to v1 (so names like `"russet-drake"` look the
   same) and darkens the accent, comment and error colors of light themes so

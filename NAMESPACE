@@ -4,6 +4,9 @@ export(generate_theme)
 export(quick_theme)
 export(quick_theme_addin)
 export(random_theme)
+export(scale_color_rand)
+export(scale_colour_rand)
+export(scale_fill_rand)
 export(theme_rand)
 importFrom(colorspace,
   hex,

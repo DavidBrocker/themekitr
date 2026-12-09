@@ -19,6 +19,8 @@
 #' @param title_accent If `TRUE` (default), the plot title and facet strip text
 #'   use the palette's accent colours. If `FALSE`, they use the plain foreground
 #'   colour for a quieter plot.
+#' @seealso [scale_fill_rand()] and [scale_colour_rand()] for matching data
+#'   colours.
 #' @return A ggplot2 theme object, with `name`, `seed`, `version`, `dark` and
 #'   `palette` attributes.
 #' @examples
@@ -85,6 +87,9 @@ theme_rand <- function(name = NULL, dark = TRUE, base_size = 11, base_family = "
 
   message(sprintf("themekitr %s  %s (%s) [ggplot2]", gen_version, slug,
                   if (dark) "dark" else "light"))
+
+  # Remember the latest theme so scale_*_rand() can follow it by default.
+  .rand_state$last <- list(name = slug, dark = dark, version = gen_version)
 
   attr(th, "name") <- slug
   attr(th, "seed") <- .theme_seed(slug)
