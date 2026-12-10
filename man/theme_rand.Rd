@@ -48,14 +48,14 @@ object: \code{attr(theme_rand("velvet-moth"), "palette")}, handy for
 \verb{scale_*_manual()}.
 }
 \examples{
-\dontrun{
-library(ggplot2)
-ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
-  geom_point(size = 3) +
-  theme_rand("velvet-moth")
+if (rlang::is_installed("ggplot2", version = "3.5.0")) {
+  library(ggplot2)
+  ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+    geom_point(size = 3) +
+    theme_rand("velvet-moth")
 
-# same palette as the editor theme of the same name
-random_theme("velvet-moth")
+  # the palette rides along on the theme, handy for scale_*_manual()
+  attr(theme_rand("velvet-moth"), "palette")
 }
 }
 \seealso{

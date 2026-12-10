@@ -12,6 +12,11 @@
 #'   current one -- see [rstudioapi::addTheme()].
 #' @param force Overwrite an existing theme with the same name.
 #' @return The theme name, invisibly.
+#' @examples
+#' # Needs a running RStudio session
+#' if (interactive() && rstudioapi::isAvailable()) {
+#'   quick_theme("my-theme", bg = "#16101a", fg = "#ece4e8", accent = "#c17a9c")
+#' }
 #' @export
 quick_theme <- function(name, bg, fg, accent, accent2 = NULL, muted = NULL,
                          error = NULL, dark = TRUE, base_theme = "idle_fingers",

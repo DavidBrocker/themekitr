@@ -1,11 +1,15 @@
-# themekitr (development version)
+# themekitr 0.1.0
 
-* New `theme_rand()`: a seeded ggplot2 theme, the sibling of `random_theme()`.
+* First release.
+* `generate_theme()` builds a full `.rstheme` file from a few role colors,
+  and `quick_theme()` and the Quick Theme addin apply it in RStudio.
+* `random_theme()` grows a reproducible theme from a two-word name.
+* `theme_rand()`: a seeded ggplot2 theme, the sibling of `random_theme()`.
   The same name gives the same palette in the editor and in plots, and the
   `dark` and `version` arguments work the same way. `title_accent = FALSE`
   quiets the title and facet labels. On ggplot2 >= 4.0 the default geom colors
   follow the palette. ggplot2 is a suggested package.
-* New `scale_fill_rand()`, `scale_colour_rand()` (and `scale_color_rand()`):
+* `scale_fill_rand()`, `scale_colour_rand()` (and `scale_color_rand()`):
   discrete scales that color the data from the same name-seeded palette as
   `theme_rand()`. The first two colors are the palette's accents, and further
   categories are added without changing earlier ones. With no `name`, they
@@ -17,11 +21,6 @@
   light theme exactly as v1 made it.
 * Coined names now draw from 64 adjectives and 64 nouns (4,096 names, up from
   576). Named themes are unaffected: a palette depends only on its name.
-* New "Theme Gallery" article previews a set of named themes.
+* A "Theme Gallery" article previews a set of named themes.
 * Tests pin the palettes of existing names so a future change can't silently
   rebrand them.
-
-# themekitr 0.1.0
-
-* First version: `generate_theme()`, `quick_theme()`, the Quick Theme addin,
-  and `random_theme()`.

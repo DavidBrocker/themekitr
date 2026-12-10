@@ -15,3 +15,9 @@ for the required and commonly-adjusted roles. \code{error} is always derived
 automatically to keep the form short -- use \code{\link[=quick_theme]{quick_theme()}} directly if
 you want to set it explicitly.
 }
+\examples{
+# Opens a gadget, so it needs an interactive RStudio session
+if (interactive() && rstudioapi::isAvailable()) {
+  quick_theme_addin()
+}
+}

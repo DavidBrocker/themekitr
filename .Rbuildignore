@@ -9,3 +9,5 @@
 ^\.Rhistory$
 ^\.DS_Store$
 ^LICENSE\.md$
+^data-raw$
+^cran-comments\.md$

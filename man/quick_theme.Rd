@@ -51,3 +51,9 @@ A thin wrapper around \code{\link[=generate_theme]{generate_theme()}} that also 
 iterating on colors overwrites cleanly instead of erroring on a name
 collision.
 }
+\examples{
+# Needs a running RStudio session
+if (interactive() && rstudioapi::isAvailable()) {
+  quick_theme("my-theme", bg = "#16101a", fg = "#ece4e8", accent = "#c17a9c")
+}
+}

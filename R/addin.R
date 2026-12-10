@@ -6,6 +6,11 @@
 #' you want to set it explicitly.
 #'
 #' @return Invisible `NULL`; called for its side effect of applying a theme.
+#' @examples
+#' # Opens a gadget, so it needs an interactive RStudio session
+#' if (interactive() && rstudioapi::isAvailable()) {
+#'   quick_theme_addin()
+#' }
 #' @export
 quick_theme_addin <- function() {
   rlang::check_installed(c("shiny", "miniUI", "colourpicker"), reason = "to use the Quick Theme addin")
