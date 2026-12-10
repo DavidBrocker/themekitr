@@ -18,6 +18,12 @@
 #' @param path Output file path. Defaults to a file named `<name>.rstheme`
 #'   under [tools::R_user_dir()] (the `"data"` directory for this package).
 #' @return The output file path, invisibly.
+#' @examples
+#' path <- generate_theme(
+#'   "my-theme", bg = "#16101a", fg = "#ece4e8", accent = "#c17a9c",
+#'   path = tempfile(fileext = ".rstheme")
+#' )
+#' readLines(path, n = 6)
 #' @export
 generate_theme <- function(name, bg, fg, accent, accent2 = NULL, muted = NULL,
                             error = NULL, dark = TRUE, base_theme = "idle_fingers",

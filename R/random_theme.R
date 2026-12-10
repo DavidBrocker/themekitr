@@ -42,11 +42,20 @@
 #'   `version`, `dark` and `applied` flags, the `colors` vector, and the written
 #'   `path`.
 #' @examples
-#' \dontrun{
-#' random_theme()                        # coins e.g. "cobalt-heron"
-#' random_theme("velvet-moth")           # always the same theme, anywhere
-#' random_theme("russet-drake", apply = TRUE)  # generate, install, switch to it
-#' random_theme("quiet-tide", dark = FALSE, version = "v1")  # old light lanes
+#' # Write the theme to a temporary file and look at its colours
+#' res <- random_theme("velvet-moth", path = tempfile(fileext = ".rstheme"))
+#' res$colors
+#'
+#' # With no name, a fresh adjective-noun name is coined, e.g. "cobalt-heron"
+#' random_theme(path = tempfile(fileext = ".rstheme"))$name
+#'
+#' # A light theme built with the original v1 lanes
+#' random_theme("quiet-tide", dark = FALSE, version = "v1",
+#'              path = tempfile(fileext = ".rstheme"))
+#'
+#' # Generate, install and switch to a theme (needs a running RStudio session)
+#' if (interactive() && rstudioapi::isAvailable()) {
+#'   random_theme("russet-drake", apply = TRUE)
 #' }
 #' @export
 random_theme <- function(name = NULL, dark = TRUE, apply = FALSE, path = NULL,

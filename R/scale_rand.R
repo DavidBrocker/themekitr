@@ -27,12 +27,18 @@
 #'   `labels`, `guide`).
 #' @return A ggplot2 discrete scale.
 #' @examples
-#' \dontrun{
-#' library(ggplot2)
-#' ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
-#'   geom_point(size = 3) +
-#'   theme_rand("velvet-moth") +
-#'   scale_colour_rand()
+#' if (rlang::is_installed("ggplot2", version = "3.5.0")) {
+#'   library(ggplot2)
+#'   ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+#'     geom_point(size = 3) +
+#'     theme_rand("velvet-moth") +
+#'     scale_colour_rand()
+#'
+#'   # name the palette explicitly when the scale comes before the theme
+#'   ggplot(mtcars, aes(factor(gear), fill = factor(cyl))) +
+#'     geom_bar() +
+#'     scale_fill_rand("velvet-moth") +
+#'     theme_rand("velvet-moth")
 #' }
 #' @name scale_rand
 NULL
@@ -55,9 +61,8 @@ scale_color_rand <- scale_colour_rand
 
 #' @noRd
 .scale_rand <- function(aesthetic, name, dark, version, ...) {
-  if (!requireNamespace("ggplot2", quietly = TRUE)) {
-    stop("scale_", aesthetic, "_rand() needs the 'ggplot2' package.", call. = FALSE)
-  }
+  rlang::check_installed("ggplot2", version = "3.5.0",
+                         reason = paste0("to use scale_", aesthetic, "_rand()"))
   last <- .rand_state$last
   if (is.null(name) && !is.null(last)) {
     name <- last$name

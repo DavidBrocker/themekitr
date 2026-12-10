@@ -45,3 +45,10 @@ base theme the same relative distance from its role anchor as it sat in
 the original -- see the package README for how the derivation works.
 Terminal (xterm) colors pass through unchanged in this version.
 }
+\examples{
+path <- generate_theme(
+  "my-theme", bg = "#16101a", fg = "#ece4e8", accent = "#c17a9c",
+  path = tempfile(fileext = ".rstheme")
+)
+readLines(path, n = 6)
+}
