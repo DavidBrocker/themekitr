@@ -9,6 +9,11 @@ reference:
   - random_theme
   - quick_theme
   - generate_theme
+- title: Use with ggplot2
+  desc: Style plots and colour data from the same name-seeded palette.
+  contents:
+  - theme_rand
+  - scale_rand
 - title: RStudio addin
   contents:
   - quick_theme_addin
