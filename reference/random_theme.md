@@ -92,10 +92,43 @@ colours depend only on its name, never on the word lists.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-random_theme()                        # coins e.g. "cobalt-heron"
-random_theme("velvet-moth")           # always the same theme, anywhere
-random_theme("russet-drake", apply = TRUE)  # generate, install, switch to it
-random_theme("quiet-tide", dark = FALSE, version = "v1")  # old light lanes
-} # }
+# Write the theme to a temporary file and look at its colours
+res <- random_theme("velvet-moth", path = tempfile(fileext = ".rstheme"))
+#> themekitr v2  velvet-moth (dark)
+#>   bg #251D2E
+#>   fg #F0EDF5
+#>   accent #F487E7
+#>   accent2 #91A5D7
+#>   muted #8D8794
+#>   error #DF7A64
+res$colors
+#>        bg        fg    accent   accent2     muted     error 
+#> "#251D2E" "#F0EDF5" "#F487E7" "#91A5D7" "#8D8794" "#DF7A64" 
+
+# With no name, a fresh adjective-noun name is coined, e.g. "cobalt-heron"
+random_theme(path = tempfile(fileext = ".rstheme"))$name
+#> themekitr v2  jade-foxglove (dark)
+#>   bg #092333
+#>   fg #E8EEF4
+#>   accent #9289DC
+#>   accent2 #00ADC4
+#>   muted #6C7D8E
+#>   error #DB876A
+#> [1] "jade-foxglove"
+
+# A light theme built with the original v1 lanes
+random_theme("quiet-tide", dark = FALSE, version = "v1",
+             path = tempfile(fileext = ".rstheme"))
+#> themekitr v1  quiet-tide (light)
+#>   bg #EFF4ED
+#>   fg #2A3128
+#>   accent #9E53AB
+#>   accent2 #7269A7
+#>   muted #667262
+#>   error #B75C2A
+
+# Generate, install and switch to a theme (needs a running RStudio session)
+if (interactive() && rstudioapi::isAvailable()) {
+  random_theme("russet-drake", apply = TRUE)
+}
 ```

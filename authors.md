@@ -13,12 +13,12 @@
 Source:
 [`DESCRIPTION`](https://github.com/DavidBrocker/themekitr/blob/main/DESCRIPTION)
 
-Brocker D (2026). *themekitr: Generate and Apply RStudio Editor Themes
+Brocker D (2026). *themekitr: Generate and Apply 'RStudio' Editor Themes
 from a Few Colors*. R package version 0.1.0,
 <https://github.com/DavidBrocker/themekitr>.
 
     @Manual{,
-      title = {themekitr: Generate and Apply RStudio Editor Themes from a Few Colors},
+      title = {themekitr: Generate and Apply 'RStudio' Editor Themes from a Few Colors},
       author = {Dave Brocker},
       year = {2026},
       note = {R package version 0.1.0},

@@ -37,21 +37,23 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="themekitr-development-version">themekitr (development version)<a class="anchor" aria-label="anchor" href="#themekitr-development-version"></a></h2>
-<ul><li>New <code><a href="../reference/theme_rand.html">theme_rand()</a></code>: a seeded ggplot2 theme, the sibling of <code><a href="../reference/random_theme.html">random_theme()</a></code>. The same name gives the same palette in the editor and in plots, and the <code>dark</code> and <code>version</code> arguments work the same way. <code>title_accent = FALSE</code> quiets the title and facet labels. On ggplot2 &gt;= 4.0 the default geom colors follow the palette. ggplot2 is a suggested package.</li>
-<li>New <code><a href="../reference/scale_rand.html">scale_fill_rand()</a></code>, <code><a href="../reference/scale_rand.html">scale_colour_rand()</a></code> (and <code><a href="../reference/scale_rand.html">scale_color_rand()</a></code>): discrete scales that color the data from the same name-seeded palette as <code><a href="../reference/theme_rand.html">theme_rand()</a></code>. The first two colors are the palette’s accents, and further categories are added without changing earlier ones. With no <code>name</code>, they follow the most recent <code><a href="../reference/theme_rand.html">theme_rand()</a></code>.</li>
+<h2 class="pkg-version" data-toc-text="0.1.0" id="themekitr-010">themekitr 0.1.0<a class="anchor" aria-label="anchor" href="#themekitr-010"></a></h2>
+<ul><li>First release.</li>
+<li>
+<code><a href="../reference/generate_theme.html">generate_theme()</a></code> builds a full <code>.rstheme</code> file from a few role colors, and <code><a href="../reference/quick_theme.html">quick_theme()</a></code> and the Quick Theme addin apply it in RStudio.</li>
+<li>
+<code><a href="../reference/random_theme.html">random_theme()</a></code> grows a reproducible theme from a two-word name.</li>
+<li>
+<code><a href="../reference/theme_rand.html">theme_rand()</a></code>: a seeded ggplot2 theme, the sibling of <code><a href="../reference/random_theme.html">random_theme()</a></code>. The same name gives the same palette in the editor and in plots, and the <code>dark</code> and <code>version</code> arguments work the same way. <code>title_accent = FALSE</code> quiets the title and facet labels. On ggplot2 &gt;= 4.0 the default geom colors follow the palette. ggplot2 is a suggested package.</li>
+<li>
+<code><a href="../reference/scale_rand.html">scale_fill_rand()</a></code>, <code><a href="../reference/scale_rand.html">scale_colour_rand()</a></code> (and <code><a href="../reference/scale_rand.html">scale_color_rand()</a></code>): discrete scales that color the data from the same name-seeded palette as <code><a href="../reference/theme_rand.html">theme_rand()</a></code>. The first two colors are the palette’s accents, and further categories are added without changing earlier ones. With no <code>name</code>, they follow the most recent <code><a href="../reference/theme_rand.html">theme_rand()</a></code>.</li>
 <li>
 <code><a href="../reference/random_theme.html">random_theme()</a></code> gains a <code>version</code> argument. The new default, <code>"v2"</code>, keeps every dark theme identical to v1 (so names like <code>"russet-drake"</code> look the same) and darkens the accent, comment and error colors of light themes so they meet the same contrast bar as dark ones. <code>version = "v1"</code> rebuilds a light theme exactly as v1 made it.</li>
 <li>Coined names now draw from 64 adjectives and 64 nouns (4,096 names, up from 576). Named themes are unaffected: a palette depends only on its name.</li>
-<li>New “Theme Gallery” article previews a set of named themes.</li>
+<li>A “Theme Gallery” article previews a set of named themes.</li>
 <li>Tests pin the palettes of existing names so a future change can’t silently rebrand them.</li>
 </ul></div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.0" id="themekitr-010">themekitr 0.1.0<a class="anchor" aria-label="anchor" href="#themekitr-010"></a></h2>
-<ul><li>First version: <code><a href="../reference/generate_theme.html">generate_theme()</a></code>, <code><a href="../reference/quick_theme.html">quick_theme()</a></code>, the Quick Theme addin, and <code><a href="../reference/random_theme.html">random_theme()</a></code>.</li>
-</ul></div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
-    </nav></aside></div>
+  </main></div>
 
 
     <footer><div class="pkgdown-footer-left">

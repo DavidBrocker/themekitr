@@ -107,6 +107,18 @@ under <code><a href="https://rdrr.io/r/tools/userdir.html" class="external-link"
     <p>The output file path, invisibly.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu">generate_theme</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="st">"my-theme"</span>, bg <span class="op">=</span> <span class="st">"#16101a"</span>, fg <span class="op">=</span> <span class="st">"#ece4e8"</span>, accent <span class="op">=</span> <span class="st">"#c17a9c"</span>,</span></span>
+<span class="r-in"><span>  path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".rstheme"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html" class="external-link">readLines</a></span><span class="op">(</span><span class="va">path</span>, n <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/* rs-theme-name: my-theme */" "/* rs-theme-is-dark: TRUE */" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] ""                              ".ace_gutter {"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "  background: #1d1921;"        "  color: rgb(136, 128, 132);" </span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

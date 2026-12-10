@@ -1,9 +1,15 @@
 # Changelog
 
-## themekitr (development version)
+## themekitr 0.1.0
 
-- New
-  [`theme_rand()`](https://davidbrocker.github.io/themekitr/reference/theme_rand.md):
+- First release.
+- [`generate_theme()`](https://davidbrocker.github.io/themekitr/reference/generate_theme.md)
+  builds a full `.rstheme` file from a few role colors, and
+  [`quick_theme()`](https://davidbrocker.github.io/themekitr/reference/quick_theme.md)
+  and the Quick Theme addin apply it in RStudio.
+- [`random_theme()`](https://davidbrocker.github.io/themekitr/reference/random_theme.md)
+  grows a reproducible theme from a two-word name.
+- [`theme_rand()`](https://davidbrocker.github.io/themekitr/reference/theme_rand.md):
   a seeded ggplot2 theme, the sibling of
   [`random_theme()`](https://davidbrocker.github.io/themekitr/reference/random_theme.md).
   The same name gives the same palette in the editor and in plots, and
@@ -11,8 +17,7 @@
   `title_accent = FALSE` quiets the title and facet labels. On ggplot2
   \>= 4.0 the default geom colors follow the palette. ggplot2 is a
   suggested package.
-- New
-  [`scale_fill_rand()`](https://davidbrocker.github.io/themekitr/reference/scale_rand.md),
+- [`scale_fill_rand()`](https://davidbrocker.github.io/themekitr/reference/scale_rand.md),
   [`scale_colour_rand()`](https://davidbrocker.github.io/themekitr/reference/scale_rand.md)
   (and
   [`scale_color_rand()`](https://davidbrocker.github.io/themekitr/reference/scale_rand.md)):
@@ -32,14 +37,6 @@
 - Coined names now draw from 64 adjectives and 64 nouns (4,096 names, up
   from 576). Named themes are unaffected: a palette depends only on its
   name.
-- New “Theme Gallery” article previews a set of named themes.
+- A “Theme Gallery” article previews a set of named themes.
 - Tests pin the palettes of existing names so a future change can’t
   silently rebrand them.
-
-## themekitr 0.1.0
-
-- First version:
-  [`generate_theme()`](https://davidbrocker.github.io/themekitr/reference/generate_theme.md),
-  [`quick_theme()`](https://davidbrocker.github.io/themekitr/reference/quick_theme.md),
-  the Quick Theme addin, and
-  [`random_theme()`](https://davidbrocker.github.io/themekitr/reference/random_theme.md).

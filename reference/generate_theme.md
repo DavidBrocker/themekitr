@@ -57,3 +57,16 @@ generate_theme(
 ## Value
 
 The output file path, invisibly.
+
+## Examples
+
+``` r
+path <- generate_theme(
+  "my-theme", bg = "#16101a", fg = "#ece4e8", accent = "#c17a9c",
+  path = tempfile(fileext = ".rstheme")
+)
+readLines(path, n = 6)
+#> [1] "/* rs-theme-name: my-theme */" "/* rs-theme-is-dark: TRUE */" 
+#> [3] ""                              ".ace_gutter {"                
+#> [5] "  background: #1d1921;"        "  color: rgb(136, 128, 132);" 
+```

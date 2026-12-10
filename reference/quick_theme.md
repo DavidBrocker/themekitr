@@ -68,3 +68,12 @@ quick_theme(
 ## Value
 
 The theme name, invisibly.
+
+## Examples
+
+``` r
+# Needs a running RStudio session
+if (interactive() && rstudioapi::isAvailable()) {
+  quick_theme("my-theme", bg = "#16101a", fg = "#ece4e8", accent = "#c17a9c")
+}
+```

@@ -60,11 +60,19 @@ pass the name explicitly when the order is not theme first.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-library(ggplot2)
-ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
-  geom_point(size = 3) +
-  theme_rand("velvet-moth") +
-  scale_colour_rand()
-} # }
+if (rlang::is_installed("ggplot2", version = "3.5.0")) {
+  library(ggplot2)
+  ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+    geom_point(size = 3) +
+    theme_rand("velvet-moth") +
+    scale_colour_rand()
+
+  # name the palette explicitly when the scale comes before the theme
+  ggplot(mtcars, aes(factor(gear), fill = factor(cyl))) +
+    geom_bar() +
+    scale_fill_rand("velvet-moth") +
+    theme_rand("velvet-moth")
+}
+#> themekitr v2  velvet-moth (dark) [ggplot2]
+#> themekitr v2  velvet-moth (dark) [ggplot2]
 ```

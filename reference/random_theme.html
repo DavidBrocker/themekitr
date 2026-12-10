@@ -131,12 +131,45 @@ depend only on its name, never on the word lists.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="op">)</span>                        <span class="co"># coins e.g. "cobalt-heron"</span></span></span>
-<span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="st">"velvet-moth"</span><span class="op">)</span>           <span class="co"># always the same theme, anywhere</span></span></span>
-<span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="st">"russet-drake"</span>, apply <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># generate, install, switch to it</span></span></span>
-<span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="st">"quiet-tide"</span>, dark <span class="op">=</span> <span class="cn">FALSE</span>, version <span class="op">=</span> <span class="st">"v1"</span><span class="op">)</span>  <span class="co"># old light lanes</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Write the theme to a temporary file and look at its colours</span></span></span>
+<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">random_theme</span><span class="op">(</span><span class="st">"velvet-moth"</span>, path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".rstheme"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> themekitr v2  velvet-moth (dark)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   bg #251D2E</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   fg #F0EDF5</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   accent #F487E7</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   accent2 #91A5D7</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   muted #8D8794</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   error #DF7A64</span>
+<span class="r-in"><span><span class="va">res</span><span class="op">$</span><span class="va">colors</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        bg        fg    accent   accent2     muted     error </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "#251D2E" "#F0EDF5" "#F487E7" "#91A5D7" "#8D8794" "#DF7A64" </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># With no name, a fresh adjective-noun name is coined, e.g. "cobalt-heron"</span></span></span>
+<span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span>path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".rstheme"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">name</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> themekitr v2  jade-foxglove (dark)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   bg #092333</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   fg #E8EEF4</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   accent #9289DC</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   accent2 #00ADC4</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   muted #6C7D8E</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   error #DB876A</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "jade-foxglove"</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># A light theme built with the original v1 lanes</span></span></span>
+<span class="r-in"><span><span class="fu">random_theme</span><span class="op">(</span><span class="st">"quiet-tide"</span>, dark <span class="op">=</span> <span class="cn">FALSE</span>, version <span class="op">=</span> <span class="st">"v1"</span>,</span></span>
+<span class="r-in"><span>             path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".rstheme"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> themekitr v1  quiet-tide (light)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   bg #EFF4ED</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   fg #2A3128</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   accent #9E53AB</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   accent2 #7269A7</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   muted #667262</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   error #B75C2A</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Generate, install and switch to a theme (needs a running RStudio session)</span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="fu">rstudioapi</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/rstudioapi/reference/isAvailable.html" class="external-link">isAvailable</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="fu">random_theme</span><span class="op">(</span><span class="st">"russet-drake"</span>, apply <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

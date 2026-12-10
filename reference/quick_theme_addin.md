@@ -15,3 +15,12 @@ quick_theme_addin()
 ## Value
 
 Invisible `NULL`; called for its side effect of applying a theme.
+
+## Examples
+
+``` r
+# Opens a gadget, so it needs an interactive RStudio session
+if (interactive() && rstudioapi::isAvailable()) {
+  quick_theme_addin()
+}
+```
