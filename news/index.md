@@ -2,6 +2,27 @@
 
 ## themekitr (development version)
 
+- New
+  [`theme_rand()`](https://davidbrocker.github.io/themekitr/reference/theme_rand.md):
+  a seeded ggplot2 theme, the sibling of
+  [`random_theme()`](https://davidbrocker.github.io/themekitr/reference/random_theme.md).
+  The same name gives the same palette in the editor and in plots, and
+  the `dark` and `version` arguments work the same way.
+  `title_accent = FALSE` quiets the title and facet labels. On ggplot2
+  \>= 4.0 the default geom colors follow the palette. ggplot2 is a
+  suggested package.
+- New
+  [`scale_fill_rand()`](https://davidbrocker.github.io/themekitr/reference/scale_rand.md),
+  [`scale_colour_rand()`](https://davidbrocker.github.io/themekitr/reference/scale_rand.md)
+  (and
+  [`scale_color_rand()`](https://davidbrocker.github.io/themekitr/reference/scale_rand.md)):
+  discrete scales that color the data from the same name-seeded palette
+  as
+  [`theme_rand()`](https://davidbrocker.github.io/themekitr/reference/theme_rand.md).
+  The first two colors are the palette’s accents, and further categories
+  are added without changing earlier ones. With no `name`, they follow
+  the most recent
+  [`theme_rand()`](https://davidbrocker.github.io/themekitr/reference/theme_rand.md).
 - [`random_theme()`](https://davidbrocker.github.io/themekitr/reference/random_theme.md)
   gains a `version` argument. The new default, `"v2"`, keeps every dark
   theme identical to v1 (so names like `"russet-drake"` look the same)
